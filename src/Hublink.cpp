@@ -349,13 +349,11 @@ void Hublink::startAdvertising()
 
     if (NimBLEDevice::isInitialized())
     {
-        Serial.println("TEMP Hublink startAdvertising: NimBLE already initialized, deinit before init");
         NimBLEDevice::deinit(true);
         delay(100);
         clearNimbleBlePointers();
     }
 
-    Serial.println("TEMP Hublink startAdvertising: NimBLEDevice::init");
     NimBLEDevice::init(advertise.c_str());
 
     debug(DebugByte::HUBLINK_BLE_INIT_POWER, true);
@@ -368,7 +366,6 @@ void Hublink::startAdvertising()
     {
         debug(DebugByte::HUBLINK_BLE_ERROR);
         Serial.println("Failed to create server!");
-        Serial.println("TEMP Hublink startAdvertising: createServer failed, deinit and clear pointers");
         cleanupCallbacks();
         if (NimBLEDevice::isInitialized())
         {
@@ -447,7 +444,6 @@ void Hublink::stopAdvertising()
 {
     if (NimBLEDevice::isInitialized())
     {
-        Serial.println("TEMP Hublink stopAdvertising: NimBLE initialized, stopping advertising");
         if (pServer != nullptr)
         {
             // First disconnect any connected clients
@@ -465,17 +461,12 @@ void Hublink::stopAdvertising()
         NimBLEDevice::getAdvertising()->stop();
         delay(50);
     }
-    else
-    {
-        Serial.println("TEMP Hublink stopAdvertising: NimBLE not initialized, skip stop/deinit path prep");
-    }
 
     resetBLEState();
     delay(20);
 
     if (NimBLEDevice::isInitialized())
     {
-        Serial.println("TEMP Hublink stopAdvertising: deinit(true)");
         NimBLEDevice::deinit(true);
         delay(100);
     }
